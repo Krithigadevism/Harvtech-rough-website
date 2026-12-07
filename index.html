@@ -100,6 +100,12 @@
             </a>
           </li>
           <li>
+            <a href="#harvone" class="side-nav-link nav-link" data-page="harvone">
+              <span class="side-icon-box"><i class="fa-solid fa-mobile-screen-button"></i></span>
+              <span class="side-link-text">HarvOne</span>
+            </a>
+          </li>
+          <li>
             <a href="#gallery" class="side-nav-link nav-link" data-page="gallery">
               <span class="side-icon-box"><i class="fa-solid fa-images"></i></span>
               <span class="side-link-text">Gallery</span>
@@ -146,7 +152,12 @@
           <div class="hero-scroll-mouse">
             <span class="hero-scroll-wheel"></span>
           </div>
-          <span class="hero-scroll-label">Scroll to Explore</span>
+          <span class="hero-scroll-label" id="heroScrollLabel">Scroll to Explore</span>
+        </div>
+
+        <!-- Subtle Scrub Progress Bar (Desktop & Mobile) -->
+        <div class="hero-scrub-progress" aria-hidden="true">
+          <div class="hero-scrub-progress-fill" id="heroScrubProgressFill"></div>
         </div>
       </div>
 
@@ -846,6 +857,191 @@
 
 
     <!-- ======================================================================
+         PAGE 2.5: HARVONE MOBILE APP SECTION (Comes right after Products)
+         - Realistic 3-Smartphone Showcase (Dashboard, Map, Diagnostic)
+         - HARVTECH Red & Black Headings & Highlights
+         - Sanitized Demo Data (No status bar, masked FIN ID, demo GPS plot,
+           consistent 02 Active Faults across Dashboard & Diagnostic)
+         ====================================================================== -->
+    <section id="harvone" class="page-view">
+      <div class="container harvone-container">
+
+        <!-- Hero Header in HARVTECH Red & Black -->
+        <div class="harvone-hero-header">
+          <div class="harvone-red-pill">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>HARVTECH CONNECTED PLATFORM</span>
+          </div>
+          <h2 class="harvone-main-title">
+            <span class="harvone-red-accent">HARV</span>ONE
+            <span class="harvone-sub-badge">SMART FARMING APP</span>
+          </h2>
+          <p class="harvone-hero-desc">
+            Your electric machinery command center in your pocket. Monitor live battery SOC, motor RPM, GPS field
+            operations, and real-time diagnostics directly from your smartphone.
+          </p>
+        </div>
+
+        <!-- Interactive 3-Smartphone Showcase (Matching Reference Layout) -->
+        <div class="harvone-showcase-stage">
+
+          <!-- Screen Selector Pills for Mobile & Quick Focus -->
+          <div class="harvone-screen-tabs" role="tablist" aria-label="HarvOne App Screens">
+            <button type="button" class="harvone-tab-btn" data-screen="map">
+              <i class="fa-solid fa-map-location-dot"></i> GPS Field Map
+            </button>
+            <button type="button" class="harvone-tab-btn active" data-screen="dashboard">
+              <i class="fa-solid fa-gauge-high"></i> Live Dashboard
+            </button>
+            <button type="button" class="harvone-tab-btn" data-screen="diagnostic">
+              <i class="fa-solid fa-stethoscope"></i> Diagnostics
+            </button>
+          </div>
+
+          <div class="harvone-phones-trio" id="harvonePhonesTrio">
+
+            <!-- LEFT SMARTPHONE: GPS Field Map -->
+            <div class="phone-mockup-slot slot-left" data-screen="map">
+              <div class="smartphone-frame">
+                <div class="smartphone-speaker"></div>
+                <div class="smartphone-btn-vol-up"></div>
+                <div class="smartphone-btn-vol-down"></div>
+                <div class="smartphone-btn-power"></div>
+                <div class="smartphone-screen">
+                  <img src="css/assets/images/harvone/harvone-map.png"
+                    alt="HarvOne GPS Field Map Screen with Demo Location" loading="lazy">
+                </div>
+                <div class="smartphone-home-bar"></div>
+              </div>
+              <div class="phone-caption-card">
+                <span class="phone-cap-tag">02 · GPS FIELD MAP</span>
+                <h4>Operation &amp; Acreage Tracking</h4>
+                <p>Select implement type (Rotavator / Weeder), track live distance, and map demo plot boundaries.</p>
+              </div>
+            </div>
+
+            <!-- CENTER FOREGROUND SMARTPHONE: Live Telemetry Dashboard -->
+            <div class="phone-mockup-slot slot-center active-phone" data-screen="dashboard">
+              <div class="smartphone-frame frame-featured">
+                <div class="smartphone-speaker"></div>
+                <div class="smartphone-btn-vol-up"></div>
+                <div class="smartphone-btn-vol-down"></div>
+                <div class="smartphone-btn-power"></div>
+                <div class="smartphone-screen">
+                  <img src="css/assets/images/harvone/harvone-dashboard.png"
+                    alt="HarvOne Live Machine Telemetry Dashboard Screen" loading="lazy">
+                </div>
+                <div class="smartphone-home-bar"></div>
+              </div>
+              <div class="phone-caption-card featured-caption">
+                <span class="phone-cap-tag">01 · LIVE TELEMETRY</span>
+                <h4>Real-Time Machine Command</h4>
+                <p>Connected status (HARVWE-09), 75% SOC, 32°C thermal, 48.2 V, 1850 RPM, 22 km/h &amp; 02 Active Faults.</p>
+              </div>
+            </div>
+
+            <!-- RIGHT SMARTPHONE: Machine Diagnostics -->
+            <div class="phone-mockup-slot slot-right" data-screen="diagnostic">
+              <div class="smartphone-frame">
+                <div class="smartphone-speaker"></div>
+                <div class="smartphone-btn-vol-up"></div>
+                <div class="smartphone-btn-vol-down"></div>
+                <div class="smartphone-btn-power"></div>
+                <div class="smartphone-screen">
+                  <img src="css/assets/images/harvone/harvone-diagnostic.png"
+                    alt="HarvOne Diagnostic Health Screen" loading="lazy">
+                </div>
+                <div class="smartphone-home-bar"></div>
+              </div>
+              <div class="phone-caption-card">
+                <span class="phone-cap-tag">03 · DIAGNOSTIC</span>
+                <h4>Subsystem Health &amp; Fault Sync</h4>
+                <p>Verifies Battery, Voltage, RPM, GPS &amp; Engine Health, synced with the 02 Fault Codes on Home.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- How HarvOne Helps Farmers & Operators -->
+        <div class="harvone-section-block">
+          <div class="harvone-block-header">
+            <span class="harvone-red-kicker">WHY HARVONE</span>
+            <h3 class="harvone-block-title">How HarvOne Helps On The Field</h3>
+          </div>
+
+          <div class="harvone-benefits-grid">
+            <div class="harvone-benefit-card">
+              <div class="harvone-benefit-icon"><i class="fa-solid fa-battery-three-quarters"></i></div>
+              <h4>Zero Battery Anxiety</h4>
+              <p>Monitor exact State of Charge (SOC %), 48.2 V pack health, and thermal levels (32°C) live so you plan battery swaps before power drops.</p>
+            </div>
+            <div class="harvone-benefit-card">
+              <div class="harvone-benefit-icon"><i class="fa-solid fa-route"></i></div>
+              <h4>Verified Work &amp; Acreage Logs</h4>
+              <p>Track exact operating time, distance covered (km), and acres tilled per implement operation with live GPS path recording.</p>
+            </div>
+            <div class="harvone-benefit-card">
+              <div class="harvone-benefit-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+              <h4>Instant Fault Visibility</h4>
+              <p>Active fault counts on the Home dashboard sync directly with the Diagnostic screen so operators catch issues early and cut downtime.</p>
+            </div>
+            <div class="harvone-benefit-card">
+              <div class="harvone-benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h4>Secure FIN ID Pairing</h4>
+              <p>Each machine binds via its unique Fleet Identification Number (FIN ID), keeping fleet telemetry private to authorized operators.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- How HarvOne Functions (4-Step Operational Flow) -->
+        <div class="harvone-section-block">
+          <div class="harvone-block-header">
+            <span class="harvone-red-kicker">WORKFLOW</span>
+            <h3 class="harvone-block-title">How It Functions</h3>
+          </div>
+
+          <div class="harvone-steps-grid">
+            <div class="harvone-step-card">
+              <div class="harvone-step-num">01</div>
+              <h4>Pair With FIN ID</h4>
+              <p>Log in with your operator profile and link your Harvtech machine using its protected FIN ID.</p>
+            </div>
+            <div class="harvone-step-card">
+              <div class="harvone-step-num">02</div>
+              <h4>Check Home Telemetry</h4>
+              <p>Confirm Connected &amp; Running status along with live SOC, voltage, temperature, RPM, and speed.</p>
+            </div>
+            <div class="harvone-step-card">
+              <div class="harvone-step-num">03</div>
+              <h4>Start GPS Tracking</h4>
+              <p>Open the Map tab, choose the operation (e.g. Rotavator), and tap <strong>Start Tracking</strong> to log acreage.</p>
+            </div>
+            <div class="harvone-step-card">
+              <div class="harvone-step-num">04</div>
+              <h4>Run Full Diagnostic</h4>
+              <p>Switch to Diagnostic anytime or tap <strong>View Details</strong> on fault alerts to inspect subsystem health.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="harvone-cta-strip">
+          <div>
+            <h3>Experience HarvOne With Our Machinery</h3>
+            <p>Book an on-farm demonstration to see the Harvtech Smart Electric Weeder and HarvOne app working together.</p>
+          </div>
+          <a href="#contact-us" class="btn harvone-red-btn trigger-book-demo" data-product="Smart Electric Weeder">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Book a Live Demo</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
          PAGE 3: GALLERY SECTION
          ====================================================================== -->
     <!-- ======================================================================
@@ -1262,6 +1458,7 @@
           <ul class="footer-links">
             <li><a href="#home" class="spa-trigger" data-page="home">Home</a></li>
             <li><a href="#products" class="spa-trigger" data-page="products">Products</a></li>
+            <li><a href="#harvone" class="spa-trigger" data-page="harvone">HarvOne App</a></li>
             <li><a href="#gallery" class="spa-trigger" data-page="gallery">Company Gallery</a></li>
             <li><a href="#contact-us" class="spa-trigger" data-page="contact-us">Contact Us & Book Demo</a></li>
           </ul>

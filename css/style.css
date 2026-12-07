@@ -658,12 +658,14 @@ h1, h2, h3, h4, .brand-font {
   padding-top: 0;
 }
 
-/* Single-Screen Animation Container: Full-bleed 100vh viewport */
+/* Single-Screen Animation Container: Full-bleed viewport (100dvh for mobile safety) */
 .home-video-screen {
   position: relative;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   min-height: 100vh;
+  min-height: 100dvh;
   margin-top: calc(-1 * var(--nav-height));
   overflow: hidden;
   display: flex;
@@ -671,7 +673,8 @@ h1, h2, h3, h4, .brand-font {
   justify-content: center;
   padding: 0;
   box-sizing: border-box;
-  background: #000000;
+  background: #08090c;
+  touch-action: pan-y;
   z-index: 5;
 }
 
@@ -719,6 +722,37 @@ h1, h2, h3, h4, .brand-font {
   opacity: 0;
   transform: translateX(-50%) translateY(14px);
   pointer-events: none;
+}
+
+/* Subtle Scrub Progress Track at Bottom of Hero Screen */
+.hero-scrub-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-scrub-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626 0%, #e5a910 100%);
+  box-shadow: 0 0 10px rgba(229, 169, 16, 0.65);
+  transition: width 0.08s linear;
+}
+
+@media (max-width: 768px) {
+  .home-video-screen {
+    margin-top: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+  .hero-scroll-prompt {
+    bottom: 5.5rem;
+  }
 }
 
 .hero-scroll-mouse {
@@ -3219,5 +3253,491 @@ textarea.form-control {
     font-size: 1.6rem;
   }
 }
+
+/* ==========================================================================
+   HARVONE MOBILE APP PAGE (HARVTECH Red & Black + 3-Smartphone Showcase)
+   ========================================================================== */
+.harvone-container {
+  padding-top: 6.5rem;
+  padding-bottom: 5rem;
+}
+
+.harvone-hero-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3.5rem;
+}
+
+.harvone-red-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.55);
+  color: #ef4444;
+  padding: 0.42rem 1.05rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.2);
+}
+
+.harvone-main-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.harvone-red-accent {
+  color: #dc2626;
+  text-shadow: 0 0 28px rgba(220, 38, 38, 0.45);
+}
+
+.harvone-sub-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  background: #0a0b0e;
+  color: #f8fafc;
+  border: 1.5px solid #dc2626;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  vertical-align: middle;
+}
+
+.harvone-hero-desc {
+  color: #cbd5e1;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+/* Interactive Screen Selector Tabs */
+.harvone-screen-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.harvone-tab-btn {
+  background: #0e1015;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.harvone-tab-btn:hover {
+  border-color: rgba(220, 38, 38, 0.6);
+  color: #ffffff;
+}
+
+.harvone-tab-btn.active {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.38);
+}
+
+/* 3-Smartphone Showcase Stage (Reference Trio Layout) */
+.harvone-showcase-stage {
+  position: relative;
+  padding: 1rem 0 3.5rem;
+}
+
+.harvone-showcase-stage::before {
+  content: '';
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72%;
+  height: 360px;
+  background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.22) 0%, rgba(10, 11, 14, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.harvone-phones-trio {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 1.75rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.phone-mockup-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 280px;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.phone-mockup-slot.slot-left {
+  transform: scale(0.92) translateY(14px);
+  opacity: 0.9;
+}
+
+.phone-mockup-slot.slot-right {
+  transform: scale(0.92) translateY(14px);
+  opacity: 0.9;
+}
+
+.phone-mockup-slot.slot-center,
+.phone-mockup-slot.active-phone {
+  max-width: 315px;
+  transform: scale(1.03) translateY(-6px);
+  opacity: 1;
+  z-index: 3;
+}
+
+.phone-mockup-slot:hover {
+  opacity: 1;
+}
+
+/* Realistic Smartphone Hardware Bezel */
+.smartphone-frame {
+  position: relative;
+  width: 100%;
+  padding: 16px 11px 18px;
+  border-radius: 38px;
+  background: linear-gradient(145deg, #23262f 0%, #090a0d 55%, #191b22 100%);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(0, 0, 0, 0.8),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.frame-featured,
+.phone-mockup-slot.active-phone .smartphone-frame {
+  border-color: rgba(220, 38, 38, 0.72);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.95),
+    0 0 42px rgba(220, 38, 38, 0.26),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.smartphone-speaker {
+  width: 56px;
+  height: 5px;
+  border-radius: 99px;
+  background: #1d2028;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 0 auto 10px;
+}
+
+/* Side Hardware Buttons */
+.smartphone-btn-vol-up,
+.smartphone-btn-vol-down,
+.smartphone-btn-power {
+  position: absolute;
+  width: 3px;
+  background: #2f333f;
+  border-radius: 2px;
+}
+
+.smartphone-btn-vol-up {
+  left: -4px;
+  top: 96px;
+  height: 32px;
+}
+
+.smartphone-btn-vol-down {
+  left: -4px;
+  top: 138px;
+  height: 32px;
+}
+
+.smartphone-btn-power {
+  right: -4px;
+  top: 112px;
+  height: 46px;
+}
+
+.smartphone-screen {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  aspect-ratio: 460 / 976;
+}
+
+.smartphone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.smartphone-home-bar {
+  width: 78px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 10px auto 0;
+}
+
+/* Caption Card under each Phone */
+.phone-caption-card {
+  margin-top: 1.15rem;
+  background: #0c0d11;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.featured-caption,
+.phone-mockup-slot.active-phone .phone-caption-card {
+  border-color: rgba(220, 38, 38, 0.55);
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.1) 0%, #0b0c10 100%);
+}
+
+.phone-cap-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ef4444;
+  margin-bottom: 0.35rem;
+}
+
+.phone-caption-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.phone-caption-card p {
+  font-size: 0.83rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+/* Benefits & Workflow Sections (HARVTECH Red & Black) */
+.harvone-section-block {
+  margin-top: 3.5rem;
+}
+
+.harvone-block-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.harvone-red-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ef4444;
+  border-bottom: 2px solid #dc2626;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.harvone-block-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: #ffffff;
+}
+
+.harvone-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.harvone-benefit-card {
+  background: #0c0d11;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid #dc2626;
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.3rem;
+  transition: var(--transition-smooth);
+}
+
+.harvone-benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 38, 38, 0.65);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.harvone-benefit-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.harvone-benefit-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.harvone-benefit-card p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* 4-Step Operational Flow */
+.harvone-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.harvone-step-card {
+  background: linear-gradient(160deg, #111319 0%, #090a0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.3rem;
+  position: relative;
+}
+
+.harvone-step-num {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #dc2626;
+  margin-bottom: 0.6rem;
+}
+
+.harvone-step-card h4 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+}
+
+.harvone-step-card p {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+/* Bottom CTA Strip */
+.harvone-cta-strip {
+  margin-top: 3.5rem;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.16) 0%, #0b0c10 65%);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.harvone-cta-strip h3 {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.harvone-cta-strip p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.harvone-red-btn {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1px solid #ef4444;
+  padding: 0.95rem 1.9rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.38);
+  transition: var(--transition-smooth);
+}
+
+.harvone-red-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(220, 38, 38, 0.55);
+  color: #ffffff;
+}
+
+@media (max-width: 992px) {
+  .harvone-benefits-grid,
+  .harvone-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .harvone-phones-trio {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .phone-mockup-slot.slot-left,
+  .phone-mockup-slot.slot-right {
+    display: none;
+  }
+  .phone-mockup-slot.active-phone {
+    display: flex !important;
+    transform: none;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 580px) {
+  .harvone-benefits-grid,
+  .harvone-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .harvone-cta-strip {
+    padding: 1.5rem;
+  }
+}
+
 
 

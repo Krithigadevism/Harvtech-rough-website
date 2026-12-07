@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMultiAngleProductViewer();
   initTcoCalculator();
   initGallery();
+  initHarvoneShowcase();
   initContactForm();
   initHeaderScroll();
 });
@@ -117,7 +118,7 @@ function initNavigation() {
 
   function handleHashRoute() {
     const hash = window.location.hash.replace('#', '');
-    const validPages = ['home', 'products', 'gallery', 'contact-us'];
+    const validPages = ['home', 'products', 'harvone', 'gallery', 'contact-us'];
     if (validPages.includes(hash)) {
       switchPage(hash, false);
     } else {
@@ -198,9 +199,17 @@ function initHomepageScrollAnimation() {
   const screen = document.getElementById('homeVideoScreen');
   const canvas = document.getElementById('homeScrollCanvas');
   const scrollPrompt = document.getElementById('heroScrollPrompt');
+  const scrollLabel = document.getElementById('heroScrollLabel');
+  const scrubProgressFill = document.getElementById('heroScrubProgressFill');
   const homeSection = document.getElementById('home');
 
   if (!canvas || !screen) return;
+
+  // Adapt prompt label for touch devices
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if (scrollLabel && isTouchDevice) {
+    scrollLabel.textContent = 'Swipe Up to Explore';
+  }
 
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
@@ -310,24 +319,61 @@ function initHomepageScrollAnimation() {
     const iRatio = img.naturalWidth / img.naturalHeight;
     let dw, dh, dx, dy;
 
-    if (cRatio > iRatio) {
+    ctx.fillStyle = '#08090c';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    // Mobile / Portrait Tablet Adaptive Framing (cRatio < 1.15):
+    // Prevents horizontal cropping of farmer, solar station, weeder, & Harvtech logo!
+    // Renders a soft ambient blurred full-bleed backdrop + crisp full-width 16:9 center stage.
+    if (cRatio < 1.15) {
+      // 1. Ambient full-bleed backdrop matching scene colors
+      const bgDh = ch;
+      const bgDw = ch * iRatio;
+      const bgDx = (cw - bgDw) / 2;
+      ctx.save();
+      if ('filter' in ctx) {
+        ctx.filter = 'blur(28px) brightness(0.32)';
+      } else {
+        ctx.globalAlpha = 0.25;
+      }
+      ctx.drawImage(img, bgDx, 0, bgDw, bgDh);
+      ctx.restore();
+
+      // 2. Crisp uncropped 16:9 stage fitted to full viewport width
       dw = cw;
       dh = cw / iRatio;
       dx = 0;
       dy = (ch - dh) / 2;
+
+      // Subtle cinematic shadow behind sharp stage
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = 32;
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.restore();
     } else {
-      dh = ch;
-      dw = ch * iRatio;
-      dx = (cw - dw) / 2;
-      dy = 0;
+      // Desktop / Landscape: Full-bleed cover scaling
+      if (cRatio > iRatio) {
+        dw = cw;
+        dh = cw / iRatio;
+        dx = 0;
+        dy = (ch - dh) / 2;
+      } else {
+        dh = ch;
+        dw = ch * iRatio;
+        dx = (cw - dw) / 2;
+        dy = 0;
+      }
+      ctx.drawImage(img, dx, dy, dw, dh);
     }
 
-    ctx.fillStyle = '#0a0b0e';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, dx, dy, dw, dh);
     lastDrawnFrame = index;
+    if (scrubProgressFill) {
+      const pct = (index / (TOTAL_FRAMES - 1)) * 100;
+      scrubProgressFill.style.width = `${pct.toFixed(1)}%`;
+    }
   }
 
   // Mouse Wheel Scrubbing with Strict Screen Locking & Silky Micro-Stepping
@@ -368,11 +414,16 @@ function initHomepageScrollAnimation() {
     }
   }, { passive: false });
 
-  // Mobile Touch Swipe Handling with Strict Screen Locking
+  // Mobile Touch Swipe Handling with Strict Screen Locking & Smooth Inertia
   let touchStartY = 0;
+  let lastTouchTime = 0;
+  let touchVelocity = 0;
+
   window.addEventListener('touchstart', (e) => {
     if (e.touches && e.touches.length > 0) {
       touchStartY = e.touches[0].clientY;
+      lastTouchTime = performance.now();
+      touchVelocity = 0;
     }
   }, { passive: true });
 
@@ -381,25 +432,31 @@ function initHomepageScrollAnimation() {
 
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const currentY = e.touches[0].clientY;
+    const now = performance.now();
+    const dt = Math.max(8, now - lastTouchTime);
     const diffY = touchStartY - currentY; // positive = swipe up (scroll forward)
 
     if (diffY > 0) {
-      if (scrollY <= 10 && targetFrame < TOTAL_FRAMES - 1) {
+      if (scrollY <= 12 && targetFrame < TOTAL_FRAMES - 1) {
         e.preventDefault();
-        const step = Math.max(0.6, Math.min(6, diffY / 12));
+        const step = Math.max(0.5, Math.min(12, diffY / 4.2));
         targetFrame = Math.min(TOTAL_FRAMES - 1, targetFrame + step);
+        touchVelocity = (step / dt) * 16;
         touchStartY = currentY;
+        lastTouchTime = now;
 
         if (scrollPrompt && targetFrame > 6) {
           scrollPrompt.classList.add('fade-out');
         }
       }
     } else if (diffY < 0) {
-      if (scrollY <= 10 && targetFrame > 0) {
+      if (scrollY <= 12 && targetFrame > 0) {
         e.preventDefault();
-        const step = Math.max(0.6, Math.min(6, Math.abs(diffY) / 12));
+        const step = Math.max(0.5, Math.min(12, Math.abs(diffY) / 4.2));
         targetFrame = Math.max(0, targetFrame - step);
+        touchVelocity = -(step / dt) * 16;
         touchStartY = currentY;
+        lastTouchTime = now;
 
         if (scrollPrompt && targetFrame <= 6) {
           scrollPrompt.classList.remove('fade-out');
@@ -407,6 +464,19 @@ function initHomepageScrollAnimation() {
       }
     }
   }, { passive: false });
+
+  window.addEventListener('touchend', () => {
+    // Apply gentle momentum glide after finger release while locked on hero
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (isHomeActive() && scrollY <= 12 && Math.abs(touchVelocity) > 0.25) {
+      targetFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, targetFrame + touchVelocity * 6));
+      if (scrollPrompt) {
+        if (targetFrame > 6) scrollPrompt.classList.add('fade-out');
+        else scrollPrompt.classList.remove('fade-out');
+      }
+    }
+    touchVelocity = 0;
+  }, { passive: true });
 
   // 60FPS / 120FPS GPU Continuous Interpolation Loop (Exponential Lerp Damping)
   function animationLoop() {
@@ -1115,4 +1185,36 @@ function initTcoCalculator() {
 
   // Initial calculation
   updateCalculator();
+}
+
+/* ==========================================================================
+   HARVONE MOBILE APP SHOWCASE INTERACTION
+   ========================================================================== */
+function initHarvoneShowcase() {
+  const tabs = document.querySelectorAll('.harvone-tab-btn');
+  const slots = document.querySelectorAll('.phone-mockup-slot');
+  if (!tabs.length || !slots.length) return;
+
+  function selectScreen(screenName) {
+    tabs.forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.screen === screenName);
+    });
+    slots.forEach(slot => {
+      slot.classList.toggle('active-phone', slot.dataset.screen === screenName);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      selectScreen(tab.dataset.screen);
+      playUiSound('click');
+    });
+  });
+
+  slots.forEach(slot => {
+    slot.addEventListener('click', () => {
+      selectScreen(slot.dataset.screen);
+      playUiSound('click');
+    });
+  });
 }
