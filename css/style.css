@@ -812,14 +812,16 @@ h1, h2, h3, h4, .brand-font {
   position: relative;
 }
 
-.btn-mustard {
+.btn-mustard,
+.btn-primary {
   background: var(--mustard);
   color: #000000;
   border: 1px solid var(--mustard-light);
   box-shadow: 0 10px 25px -5px rgba(229, 169, 16, 0.45);
 }
 
-.btn-mustard:hover {
+.btn-mustard:hover,
+.btn-primary:hover {
   background: #ffffff;
   color: #000000;
   border-color: #ffffff;
@@ -3738,6 +3740,303 @@ textarea.form-control {
     padding: 1.5rem;
   }
 }
+
+/* ==========================================================================
+   COMPREHENSIVE MOBILE-ONLY RESPONSIVE POLISH (<= 768px & <= 480px)
+   Desktop (> 768px) remains 100% untouched.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. Strict Horizontal Overflow Prevention & Safe Grid Containment */
+  html,
+  body,
+  .main-viewport,
+  .page-view {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .container {
+    padding: 0 1rem;
+    max-width: 100%;
+  }
+
+  .hero-product-grid > *,
+  .contact-split-grid > *,
+  .calculator-grid > *,
+  .story-grid-two > *,
+  .footer-grid > *,
+  .secondary-products-grid > *,
+  .harvone-phones-trio > *,
+  .harvone-benefits-grid > *,
+  .harvone-steps-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 2. Mobile Header Clearance & Safe Bottom Padding for Floating WhatsApp */
+  .page-view:not(#home) {
+    padding-top: 4.75rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .harvone-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .section-header {
+    margin: 1.25rem auto 2rem;
+  }
+
+  .brand-link {
+    max-width: calc(100vw - 68px);
+  }
+
+  /* 3. Floating WhatsApp Widget: Compact Circular Orb Only on Mobile (No Text Overlap) */
+  .whatsapp-floating-widget {
+    bottom: 14px;
+    right: 14px;
+    gap: 0;
+  }
+
+  .whatsapp-badge-pill {
+    display: none !important;
+  }
+
+  .whatsapp-icon-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 1.5rem;
+  }
+
+  .site-footer {
+    padding: 3rem 0 5.5rem;
+  }
+
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1rem;
+  }
+
+  /* 4. Products Page & 360 Turntable Mobile Polish */
+  .hero-product-showcase {
+    padding: 1.15rem;
+    margin-bottom: 3rem;
+  }
+
+  .angle-selector-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .angle-btn {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .turntable-hud {
+    bottom: 0.55rem;
+    left: 0.55rem;
+    right: 0.55rem;
+  }
+
+  .hud-badge-360 {
+    font-size: 0.65rem;
+    padding: 0.28rem 0.6rem;
+  }
+
+  .weeder-core-features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .specs-table th,
+  .specs-table td {
+    padding: 0.6rem 0.75rem !important;
+    font-size: 0.82rem;
+    word-break: break-word;
+  }
+
+  .specs-table .spec-label {
+    width: 40%;
+  }
+
+  .product-card-body {
+    padding: 1.25rem;
+  }
+
+  /* 5. TCO Calculator & Bar Chart Mobile Containment */
+  .calculator-showcase-section {
+    margin: 3rem 0 2rem 0;
+    padding-top: 1rem;
+  }
+
+  .calculator-header-block {
+    margin-bottom: 1.75rem;
+  }
+
+  .calculator-card-wrap {
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .calculator-visual-pane {
+    padding: 1.15rem 0.85rem;
+  }
+
+  .chart-box-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .chart-badge {
+    font-size: 0.98rem;
+  }
+
+  .bars-stage-container {
+    gap: 0.4rem;
+    margin: 0.75rem 0 1.4rem 0;
+  }
+
+  .bars-y-axis-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+
+  .bars-stage {
+    height: 240px;
+    padding: 0 0.45rem 0.5rem 0.45rem;
+    gap: 0.5rem;
+  }
+
+  .cost-bar-col {
+    width: 48%;
+  }
+
+  .cost-bar-value {
+    font-size: 0.95rem;
+  }
+
+  .cost-bar-track {
+    height: 165px;
+    max-width: 68px;
+  }
+
+  .cost-bar-label {
+    font-size: 0.74rem;
+    gap: 0.3rem;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    line-height: 1.2;
+  }
+
+  .chart-savings-banner {
+    padding: 1rem;
+    gap: 0.9rem;
+  }
+
+  .savings-banner-left {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.45rem;
+  }
+
+  .savings-banner-amount {
+    font-size: 1.08rem;
+  }
+
+  .chart-savings-banner .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .calc-question-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .baseline-pill-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .baseline-pill-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 6. Contact Us Cards & Long Email Containment */
+  .company-profile-box,
+  .company-address-box,
+  .book-demo-form-card {
+    padding: 1.35rem 1.05rem;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .company-profile-title {
+    font-size: 1.25rem;
+  }
+
+  .channel-card {
+    padding: 0.85rem 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .channel-main {
+    min-width: 0;
+    flex: 1;
+    gap: 0.75rem;
+  }
+
+  .channel-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .channel-value {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .channel-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  /* 7. About / Story Cards on Homepage */
+  .about-company-section {
+    padding: 3rem 0;
+  }
+
+  .story-card-large {
+    padding: 1.35rem 1.1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-wordmark-img {
+    height: 14px;
+  }
+  .brand-emblem-img {
+    height: 26px;
+  }
+  .brand-subline {
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+  .bars-y-axis-label {
+    display: none;
+  }
+}
+
 
 
 
