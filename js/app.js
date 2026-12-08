@@ -503,116 +503,101 @@ function initHomepageScrollVideo() {
 
 /* ==========================================================================
    4. MULTI-ANGLE 360 PRODUCT VIEWER (Harvtech Electric Power Weeder)
-   - Uses real 360 rotation video (weeder-360.mp4)
-   - Continuous auto-spin loop with live degree angle telemetry
-   - Drag / swipe interactive scrubbing for custom 360 inspection
-   - Preset angle jump buttons (Front, Side, Rear, 360 Spin)
+   - Uses 113 transparent RGBA WebP frames (css/assets/weeder-360/rot_000.webp)
+   - Renders directly on top of the glowing spotlight & pedestal rings
+   - Continuous smooth 360° auto-spin + interactive drag / touch rotation
    ========================================================================== */
 function initMultiAngleProductViewer() {
   const container = document.getElementById('weeder360Turntable');
-  const video = document.getElementById('weeder360Video');
-  const angleBtns = document.querySelectorAll('.angle-selector-bar .angle-btn');
-  const btnToggleSpin = document.getElementById('btnToggleTurntable');
-  const btnReset = document.getElementById('btnResetTurntable');
-  const angleIndicator = document.getElementById('weederAngleDeg');
+  const canvas = document.getElementById('weeder360Canvas');
+  if (!canvas || !container) return;
 
-  if (!video || !container) return;
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
 
-  let isAutoSpinning = true;
+  const TOTAL_ROT_FRAMES = 113;
+  const rotFrames = new Array(TOTAL_ROT_FRAMES);
+  const rotLoaded = new Array(TOTAL_ROT_FRAMES).fill(false);
+
+  let currentIndex = 0;
   let isDragging = false;
   let startX = 0;
-  let startTime = 0;
-  let videoDuration = 5.04;
+  let startIndex = 0;
+  let firstRendered = false;
 
-  video.muted = true;
-  video.playsInline = true;
+  canvas.width = 640;
+  canvas.height = 440;
 
-  video.addEventListener('loadedmetadata', () => {
-    if (video.duration && !isNaN(video.duration) && video.duration > 0) {
-      videoDuration = video.duration;
-    }
-  });
-
-  // Ensure autoplay starts smoothly
-  const playPromise = video.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {});
-  }
-
-  // Update live degree counter as video rotates
-  video.addEventListener('timeupdate', () => {
-    if (angleIndicator && videoDuration > 0) {
-      const progress = (video.currentTime / videoDuration);
-      const degrees = Math.round(progress * 360) % 360;
-      angleIndicator.textContent = `${degrees}°`;
-    }
-  });
-
-  // Play / Pause Toggle Button
-  if (btnToggleSpin) {
-    btnToggleSpin.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (video.paused) {
-        video.play().then(() => {
-          isAutoSpinning = true;
-          btnToggleSpin.innerHTML = '<i class="fa-solid fa-pause"></i>';
-          btnToggleSpin.classList.add('active');
-        }).catch(() => {});
-      } else {
-        video.pause();
-        isAutoSpinning = false;
-        btnToggleSpin.innerHTML = '<i class="fa-solid fa-play"></i>';
-        btnToggleSpin.classList.remove('active');
+  function drawRotFrame(idx) {
+    const i = ((Math.round(idx) % TOTAL_ROT_FRAMES) + TOTAL_ROT_FRAMES) % TOTAL_ROT_FRAMES;
+    let img = rotFrames[i];
+    if (!rotLoaded[i] || !img || !img.complete || !img.naturalWidth) {
+      for (let off = 1; off < TOTAL_ROT_FRAMES; off++) {
+        const prev = (i - off + TOTAL_ROT_FRAMES) % TOTAL_ROT_FRAMES;
+        const next = (i + off) % TOTAL_ROT_FRAMES;
+        if (rotLoaded[prev]) { img = rotFrames[prev]; break; }
+        if (rotLoaded[next]) { img = rotFrames[next]; break; }
       }
-      playUiSound('toggle');
-    });
+    }
+    if (!img || !img.complete || !img.naturalWidth) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   }
 
-  // Reset Button
-  if (btnReset) {
-    btnReset.addEventListener('click', (e) => {
-      e.stopPropagation();
-      video.currentTime = 0;
-      video.play().then(() => {
-        isAutoSpinning = true;
-        if (btnToggleSpin) {
-          btnToggleSpin.innerHTML = '<i class="fa-solid fa-pause"></i>';
-          btnToggleSpin.classList.add('active');
-        }
-      }).catch(() => {});
-      angleBtns.forEach(b => b.classList.toggle('active', b.dataset.angle === 'front'));
-      playUiSound('click');
-    });
+  function preloadRotFrame(idx) {
+    if (rotFrames[idx]) return;
+    const img = new Image();
+    img.src = `css/assets/weeder-360/rot_${String(idx).padStart(3, '0')}.webp`;
+    img.onload = () => {
+      rotLoaded[idx] = true;
+      if (idx === 0 && !firstRendered) {
+        firstRendered = true;
+        drawRotFrame(0);
+      }
+    };
+    rotFrames[idx] = img;
   }
+
+  // Preload frame 0 immediately, then batch-load remaining frames
+  preloadRotFrame(0);
+  for (let i = 1; i < TOTAL_ROT_FRAMES; i++) {
+    preloadRotFrame(i);
+  }
+
+  // Smooth continuous 360° auto-rotation loop (~24 fps)
+  let lastTick = performance.now();
+  function spinLoop(now) {
+    const dt = now - lastTick;
+    lastTick = now;
+    if (!isDragging) {
+      // Complete a full 360° every ~4.7 seconds
+      currentIndex = (currentIndex + (dt / 1000) * 24) % TOTAL_ROT_FRAMES;
+      drawRotFrame(currentIndex);
+    }
+    requestAnimationFrame(spinLoop);
+  }
+  requestAnimationFrame(spinLoop);
 
   // Interactive Drag-to-Rotate (Mouse)
   container.addEventListener('mousedown', (e) => {
     isDragging = true;
     startX = e.clientX;
-    startTime = video.currentTime;
-    video.pause();
+    startIndex = currentIndex;
     container.style.cursor = 'grabbing';
   });
 
   window.addEventListener('mousemove', (e) => {
-    if (!isDragging || videoDuration <= 0) return;
+    if (!isDragging) return;
     const deltaX = e.clientX - startX;
-    // Map ~320px of mouse drag to a full 360 rotation
-    const timeDelta = (deltaX / 320) * videoDuration;
-    let targetTime = (startTime + timeDelta) % videoDuration;
-    if (targetTime < 0) targetTime += videoDuration;
-    try {
-      video.currentTime = targetTime;
-    } catch (err) {}
+    currentIndex = startIndex + (deltaX / 300) * TOTAL_ROT_FRAMES;
+    drawRotFrame(currentIndex);
   });
 
   window.addEventListener('mouseup', () => {
     if (!isDragging) return;
     isDragging = false;
     container.style.cursor = 'grab';
-    if (isAutoSpinning) {
-      video.play().catch(() => {});
-    }
   });
 
   // Interactive Touch Swipe (Mobile)
@@ -620,60 +605,19 @@ function initMultiAngleProductViewer() {
     if (e.touches && e.touches.length === 1) {
       isDragging = true;
       startX = e.touches[0].clientX;
-      startTime = video.currentTime;
-      video.pause();
+      startIndex = currentIndex;
     }
   }, { passive: true });
 
   window.addEventListener('touchmove', (e) => {
-    if (!isDragging || !e.touches || e.touches.length !== 1 || videoDuration <= 0) return;
+    if (!isDragging || !e.touches || e.touches.length !== 1) return;
     const deltaX = e.touches[0].clientX - startX;
-    const timeDelta = (deltaX / 300) * videoDuration;
-    let targetTime = (startTime + timeDelta) % videoDuration;
-    if (targetTime < 0) targetTime += videoDuration;
-    try {
-      video.currentTime = targetTime;
-    } catch (err) {}
+    currentIndex = startIndex + (deltaX / 280) * TOTAL_ROT_FRAMES;
+    drawRotFrame(currentIndex);
   }, { passive: true });
 
   window.addEventListener('touchend', () => {
-    if (!isDragging) return;
     isDragging = false;
-    if (isAutoSpinning) {
-      video.play().catch(() => {});
-    }
-  });
-
-  // Angle Selector Preset Buttons (Front, Side, Rear, Full 360 Spin)
-  angleBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      angleBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const preset = btn.getAttribute('data-angle');
-      if (preset === 'front') {
-        video.pause();
-        isAutoSpinning = false;
-        video.currentTime = 0;
-        if (btnToggleSpin) btnToggleSpin.innerHTML = '<i class="fa-solid fa-play"></i>';
-      } else if (preset === 'side') {
-        video.pause();
-        isAutoSpinning = false;
-        video.currentTime = videoDuration * 0.25; // 90 degrees
-        if (btnToggleSpin) btnToggleSpin.innerHTML = '<i class="fa-solid fa-play"></i>';
-      } else if (preset === 'rear') {
-        video.pause();
-        isAutoSpinning = false;
-        video.currentTime = videoDuration * 0.50; // 180 degrees
-        if (btnToggleSpin) btnToggleSpin.innerHTML = '<i class="fa-solid fa-play"></i>';
-      } else if (preset === 'perspective') {
-        isAutoSpinning = true;
-        video.play().catch(() => {});
-        if (btnToggleSpin) btnToggleSpin.innerHTML = '<i class="fa-solid fa-pause"></i>';
-      }
-      playUiSound('click');
-    });
   });
 }
 
