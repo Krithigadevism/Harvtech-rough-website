@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=harvone2">
 </head>
 
 <body>
@@ -854,85 +854,90 @@
           </p>
         </div>
 
-        <!-- Interactive 3-Smartphone Showcase (Matching Reference Layout) -->
-        <div class="harvone-showcase-stage">
+        <!-- Single-Phone Left + 3-Screen Cards & Info Right (Matching Reference Sketch) -->
+        <div class="harvone-split-showcase">
 
-          <!-- Screen Selector Pills for Mobile & Quick Focus -->
-          <div class="harvone-screen-tabs" role="tablist" aria-label="HarvOne App Screens">
-            <button type="button" class="harvone-tab-btn" data-screen="map">
-              <i class="fa-solid fa-map-location-dot"></i> GPS Field Map
-            </button>
-            <button type="button" class="harvone-tab-btn active" data-screen="dashboard">
-              <i class="fa-solid fa-gauge-high"></i> Live Dashboard
-            </button>
-            <button type="button" class="harvone-tab-btn" data-screen="diagnostic">
-              <i class="fa-solid fa-stethoscope"></i> Diagnostics
-            </button>
+          <!-- LEFT: Single Realistic Smartphone Cycling All 3 Screens -->
+          <div class="harvone-single-phone-col">
+            <div class="smartphone-frame frame-featured">
+              <div class="smartphone-speaker"></div>
+              <div class="smartphone-btn-vol-up"></div>
+              <div class="smartphone-btn-vol-down"></div>
+              <div class="smartphone-btn-power"></div>
+              <div class="smartphone-screen harvone-screen-viewport">
+                <img src="css/assets/images/harvone/harvone-dashboard.png"
+                  alt="HarvOne Live Machine Telemetry Dashboard Screen" class="harvone-slide-img active" data-screen="dashboard">
+                <img src="css/assets/images/harvone/harvone-map.png"
+                  alt="HarvOne GPS Field Map Screen with Demo Location" class="harvone-slide-img" data-screen="map">
+                <img src="css/assets/images/harvone/harvone-diagnostic.png"
+                  alt="HarvOne Diagnostic Health Screen" class="harvone-slide-img" data-screen="diagnostic">
+              </div>
+              <div class="smartphone-home-bar"></div>
+            </div>
           </div>
 
-          <div class="harvone-phones-trio" id="harvonePhonesTrio">
+          <!-- RIGHT: 3 Screen Selector Cards (Top) + Detailed Screen Info (Bottom) -->
+          <div class="harvone-info-col">
 
-            <!-- LEFT SMARTPHONE: GPS Field Map -->
-            <div class="phone-mockup-slot slot-left" data-screen="map">
-              <div class="smartphone-frame">
-                <div class="smartphone-speaker"></div>
-                <div class="smartphone-btn-vol-up"></div>
-                <div class="smartphone-btn-vol-down"></div>
-                <div class="smartphone-btn-power"></div>
-                <div class="smartphone-screen">
-                  <img src="css/assets/images/harvone/harvone-map.png"
-                    alt="HarvOne GPS Field Map Screen with Demo Location" loading="lazy">
-                </div>
-                <div class="smartphone-home-bar"></div>
-              </div>
-              <div class="phone-caption-card">
-                <span class="phone-cap-tag">02 · GPS FIELD MAP</span>
-                <h4>Operation &amp; Acreage Tracking</h4>
-                <p>Select implement type (Rotavator / Weeder), track live distance, and map demo plot boundaries.</p>
-              </div>
+            <!-- 3 Screen Selector Cards -->
+            <div class="harvone-cards-row" role="tablist" aria-label="HarvOne App Screens">
+              <button type="button" class="harvone-screen-card active" data-screen="dashboard" role="tab" aria-selected="true">
+                <span class="harvone-card-num">01</span>
+                <i class="fa-solid fa-gauge-high"></i>
+                <span class="harvone-card-title">Live Dashboard</span>
+              </button>
+              <button type="button" class="harvone-screen-card" data-screen="map" role="tab" aria-selected="false">
+                <span class="harvone-card-num">02</span>
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span class="harvone-card-title">GPS Field Map</span>
+              </button>
+              <button type="button" class="harvone-screen-card" data-screen="diagnostic" role="tab" aria-selected="false">
+                <span class="harvone-card-num">03</span>
+                <i class="fa-solid fa-stethoscope"></i>
+                <span class="harvone-card-title">Diagnostics</span>
+              </button>
             </div>
 
-            <!-- CENTER FOREGROUND SMARTPHONE: Live Telemetry Dashboard -->
-            <div class="phone-mockup-slot slot-center active-phone" data-screen="dashboard">
-              <div class="smartphone-frame frame-featured">
-                <div class="smartphone-speaker"></div>
-                <div class="smartphone-btn-vol-up"></div>
-                <div class="smartphone-btn-vol-down"></div>
-                <div class="smartphone-btn-power"></div>
-                <div class="smartphone-screen">
-                  <img src="css/assets/images/harvone/harvone-dashboard.png"
-                    alt="HarvOne Live Machine Telemetry Dashboard Screen" loading="lazy">
-                </div>
-                <div class="smartphone-home-bar"></div>
-              </div>
-              <div class="phone-caption-card featured-caption">
-                <span class="phone-cap-tag">01 · LIVE TELEMETRY</span>
-                <h4>Real-Time Machine Command</h4>
-                <p>Connected status (HARVWE-09), 75% SOC, 32°C thermal, 48.2 V, 1850 RPM, 22 km/h &amp; 02 Active Faults.</p>
-              </div>
-            </div>
+            <!-- Detailed Information Panel for Active Screen -->
+            <div class="harvone-detail-panel">
 
-            <!-- RIGHT SMARTPHONE: Machine Diagnostics -->
-            <div class="phone-mockup-slot slot-right" data-screen="diagnostic">
-              <div class="smartphone-frame">
-                <div class="smartphone-speaker"></div>
-                <div class="smartphone-btn-vol-up"></div>
-                <div class="smartphone-btn-vol-down"></div>
-                <div class="smartphone-btn-power"></div>
-                <div class="smartphone-screen">
-                  <img src="css/assets/images/harvone/harvone-diagnostic.png"
-                    alt="HarvOne Diagnostic Health Screen" loading="lazy">
-                </div>
-                <div class="smartphone-home-bar"></div>
+              <div class="harvone-detail-pane active" data-screen="dashboard">
+                <span class="harvone-detail-kicker">01 · LIVE TELEMETRY DASHBOARD</span>
+                <h3>Real-Time Machine Command</h3>
+                <p>Monitor your Harvtech machine's live operational status at a glance — engineered so operators never guess battery range or motor health in the field.</p>
+                <ul class="harvone-detail-list">
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Live Connection &amp; Status:</strong> Instant <code>Connected</code> &amp; <code>Running</code> badge for <code>HARVWE-09</code> with timestamped refresh.</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Battery &amp; Thermal Telemetry:</strong> <code>75% SOC</code>, <code>48.2 V</code> healthy pack voltage, and <code>32°C</code> normal operating temperature.</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Drive &amp; Fault Alerts:</strong> Live <code>1850 RPM</code>, <code>22 km/h</code> speed, and <code>02 Active</code> fault code badge synced with Diagnostics.</li>
+                </ul>
               </div>
-              <div class="phone-caption-card">
-                <span class="phone-cap-tag">03 · DIAGNOSTIC</span>
-                <h4>Subsystem Health &amp; Fault Sync</h4>
-                <p>Verifies Battery, Voltage, RPM, GPS &amp; Engine Health, synced with the 02 Fault Codes on Home.</p>
+
+              <div class="harvone-detail-pane" data-screen="map">
+                <span class="harvone-detail-kicker">02 · GPS FIELD &amp; OPERATION MAP</span>
+                <h3>Operation &amp; Acreage Tracking</h3>
+                <p>Select your active agricultural implement and record exact field coverage with live GPS pathing on your demo farm plot.</p>
+                <ul class="harvone-detail-list">
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Implement Selector:</strong> Choose the type of operation (e.g. <code>Rotavator</code>) before starting a pass.</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Live Area &amp; Distance:</strong> Tracks elapsed time (<code>00:00:00</code>), distance (<code>km</code>), and covered area in <code>Acres / m²</code>.</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>One-Tap Field Controls:</strong> Start or pause tracking, zoom map layers, and view demo GPS plot boundaries.</li>
+                </ul>
               </div>
+
+              <div class="harvone-detail-pane" data-screen="diagnostic">
+                <span class="harvone-detail-kicker">03 · MACHINE HEALTH DIAGNOSTICS</span>
+                <h3>Subsystem Health &amp; Fault Sync</h3>
+                <p>Run instant health checks across every critical electrical and mechanical subsystem to prevent unexpected downtime.</p>
+                <ul class="harvone-detail-list">
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>8-Point Subsystem Check:</strong> Verifies Battery, Temperature, Voltage, RPM, Speed, GPS Signal (<code>Strong</code>), and Engine Health (<code>Good</code>).</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Consistent Fault Sync:</strong> Displays <code>Fault Codes: 02</code>, matching the <code>02 Active</code> count on the Home dashboard.</li>
+                  <li><i class="fa-solid fa-circle-check"></i> <strong>Run Full Diagnostic:</strong> One-tap full system scan for operators and service technicians.</li>
+                </ul>
+              </div>
+
             </div>
 
           </div>
+
         </div>
 
         <!-- How HarvOne Helps Farmers & Operators -->
@@ -1533,7 +1538,7 @@
   <div class="toast-notice" id="toastNotice" role="alert" aria-live="assertive"></div>
 
   <!-- Main JavaScript File -->
-  <script src="js/app.js?v=360"></script>
+  <script src="js/app.js?v=2k470"></script>
 </body>
 
 </html>

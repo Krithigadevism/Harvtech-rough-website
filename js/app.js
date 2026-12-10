@@ -214,7 +214,7 @@ function initHomepageScrollAnimation() {
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) return;
 
-  const TOTAL_FRAMES = 236;
+  const TOTAL_FRAMES = 470;
   const frames = new Array(TOTAL_FRAMES);
   const loadedMap = new Array(TOTAL_FRAMES).fill(false);
 
@@ -232,7 +232,7 @@ function initHomepageScrollAnimation() {
     if (frames[index]) return frames[index];
     const img = new Image();
     const frameNum = String(index + 1).padStart(4, '0');
-    img.src = `css/assets/frames/frame_${frameNum}.webp`;
+    img.src = `css/assets/frames/frame_${frameNum}.webp?v=2k470`;
     img.onload = () => {
       loadedMap[index] = true;
       if (index === 0 && !firstFrameRendered) {
@@ -388,11 +388,11 @@ function initHomepageScrollAnimation() {
       // If at top of the page and video is NOT finished, lock screen and scrub forward
       if (scrollY <= 10 && targetFrame < TOTAL_FRAMES - 1) {
         e.preventDefault();
-        // Calibrate step for buttery smooth scrub (supports both delicate trackpads & mouse wheels)
-        const step = Math.max(0.6, Math.min(7, Math.abs(rawDelta) / 20));
+        // Calibrate step for 470-frame HD scrub (supports both trackpads & mouse wheels)
+        const step = Math.max(1.2, Math.min(14, Math.abs(rawDelta) / 11));
         targetFrame = Math.min(TOTAL_FRAMES - 1, targetFrame + step);
 
-        if (scrollPrompt && targetFrame > 6) {
+        if (scrollPrompt && targetFrame > 12) {
           scrollPrompt.classList.add('fade-out');
         }
       }
@@ -404,10 +404,10 @@ function initHomepageScrollAnimation() {
       // If user has scrolled back up to top and video is not at start, rewind it smoothly
       if (scrollY <= 10 && targetFrame > 0) {
         e.preventDefault();
-        const step = Math.max(0.6, Math.min(7, Math.abs(rawDelta) / 20));
+        const step = Math.max(1.2, Math.min(14, Math.abs(rawDelta) / 11));
         targetFrame = Math.max(0, targetFrame - step);
 
-        if (scrollPrompt && targetFrame <= 6) {
+        if (scrollPrompt && targetFrame <= 12) {
           scrollPrompt.classList.remove('fade-out');
         }
       }
@@ -439,26 +439,26 @@ function initHomepageScrollAnimation() {
     if (diffY > 0) {
       if (scrollY <= 12 && targetFrame < TOTAL_FRAMES - 1) {
         e.preventDefault();
-        const step = Math.max(0.5, Math.min(12, diffY / 4.2));
+        const step = Math.max(1.0, Math.min(22, diffY / 2.2));
         targetFrame = Math.min(TOTAL_FRAMES - 1, targetFrame + step);
         touchVelocity = (step / dt) * 16;
         touchStartY = currentY;
         lastTouchTime = now;
 
-        if (scrollPrompt && targetFrame > 6) {
+        if (scrollPrompt && targetFrame > 12) {
           scrollPrompt.classList.add('fade-out');
         }
       }
     } else if (diffY < 0) {
       if (scrollY <= 12 && targetFrame > 0) {
         e.preventDefault();
-        const step = Math.max(0.5, Math.min(12, Math.abs(diffY) / 4.2));
+        const step = Math.max(1.0, Math.min(22, Math.abs(diffY) / 2.2));
         targetFrame = Math.max(0, targetFrame - step);
         touchVelocity = -(step / dt) * 16;
         touchStartY = currentY;
         lastTouchTime = now;
 
-        if (scrollPrompt && targetFrame <= 6) {
+        if (scrollPrompt && targetFrame <= 12) {
           scrollPrompt.classList.remove('fade-out');
         }
       }
@@ -1132,33 +1132,55 @@ function initTcoCalculator() {
 }
 
 /* ==========================================================================
-   HARVONE MOBILE APP SHOWCASE INTERACTION
+   HARVONE MOBILE APP SHOWCASE INTERACTION (Single Phone Left + 3 Cards Right)
    ========================================================================== */
 function initHarvoneShowcase() {
-  const tabs = document.querySelectorAll('.harvone-tab-btn');
-  const slots = document.querySelectorAll('.phone-mockup-slot');
-  if (!tabs.length || !slots.length) return;
+  const cards = document.querySelectorAll('.harvone-screen-card');
+  const slides = document.querySelectorAll('.harvone-slide-img');
+  const panes = document.querySelectorAll('.harvone-detail-pane');
+  if (!cards.length || !slides.length) return;
+
+  const order = ['dashboard', 'map', 'diagnostic'];
+  let currentIdx = 0;
+  let autoTimer = null;
 
   function selectScreen(screenName) {
-    tabs.forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.screen === screenName);
+    currentIdx = Math.max(0, order.indexOf(screenName));
+    cards.forEach(card => {
+      const isMatch = card.dataset.screen === screenName;
+      card.classList.toggle('active', isMatch);
+      card.setAttribute('aria-selected', isMatch ? 'true' : 'false');
     });
-    slots.forEach(slot => {
-      slot.classList.toggle('active-phone', slot.dataset.screen === screenName);
+    slides.forEach(img => {
+      img.classList.toggle('active', img.dataset.screen === screenName);
+    });
+    panes.forEach(pane => {
+      pane.classList.toggle('active', pane.dataset.screen === screenName);
     });
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      selectScreen(tab.dataset.screen);
+  function startAutoCycle() {
+    stopAutoCycle();
+    autoTimer = setInterval(() => {
+      currentIdx = (currentIdx + 1) % order.length;
+      selectScreen(order[currentIdx]);
+    }, 4200);
+  }
+
+  function stopAutoCycle() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      selectScreen(card.dataset.screen);
+      startAutoCycle();
       playUiSound('click');
     });
   });
 
-  slots.forEach(slot => {
-    slot.addEventListener('click', () => {
-      selectScreen(slot.dataset.screen);
-      playUiSound('click');
-    });
-  });
+  startAutoCycle();
 }
